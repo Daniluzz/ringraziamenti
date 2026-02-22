@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Ringraziamenti</title>
+
+<style>
+body{
+    font-family: Helvetica, Arial, sans-serif;
+    background:white;
+    color:black;
+    max-width:800px;
+    margin:auto;
+    padding:40px;
+}
+
+h1{
+    font-weight:400;
+    letter-spacing:2px;
+    margin-bottom:40px;
+}
+
+h2{
+    font-weight:400;
+    font-size:18px;
+    margin-top:40px;
+    border-bottom:1px solid black;
+    padding-bottom:5px;
+}
+
+.nome{
+    margin:8px 0;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.nome:hover{
+    opacity:0.5;
+}
+
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:white;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:40px;
+}
+
+input{
+    border:none;
+    border-bottom:1px solid black;
+    padding:10px;
+    font-size:16px;
+    margin-top:20px;
+    outline:none;
+}
+
+button{
+    margin-top:20px;
+    padding:8px 20px;
+    background:black;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.ringraziamento{
+    margin-top:30px;
+    max-width:500px;
+    text-align:left;
+    line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<h1>RINGRAZIAMENTI</h1>
+
+<div id="contenuto"></div>
+
+<div class="overlay" id="overlay">
+    <div id="loginBox">
+        <div id="nomeSelezionato"></div>
+        <input type="password" id="passwordInput" placeholder="Inserisci password">
+        <button onclick="verificaPassword()">Accedi</button>
+    </div>
+    <div class="ringraziamento" id="testoRingraziamento"></div>
+    <button onclick="chiudi()">Chiudi</button>
+</div>
+
+<script>
+
+const dati = {
+"Famiglia": [
+{nome:"Mamma", password:"DANILO"},
+{nome:"Papà", password:"DANILO"},
+{nome:"Nonna", password:"DANILO"},
+{nome:"Alessio", password:"MACSALLEGRI"},
+{nome:"Karen", password:"DANILO3"},
+{nome:"Lara", password:"ANIMALI"},
+{nome:"Zio Lino e zia Lucia", password:"DANILO2"},
+{nome:"Zio Rocco, zia Alessandra, Erica, Andrea", password:"DANILO2"},
+{nome:"Zia Paola, zio Alfonso, zio Antonio", password:"DANILO2"},
+{nome:"Ilaria, Giuseppe, Camilla e Alice", password:"DANILO2"}
+],
+
+"Fossati":[
+{nome:"Meko", password:"ROMI"},
+{nome:"Mateo", password:"PIRATI"},
+{nome:"Lollo", password:"FOSSA"},
+{nome:"Lele", password:"DOTTORBORRA"},
+{nome:"Sabri", password:"SAEBRI"},
+{nome:"Gabbo", password:"SENTINELLA"},
+{nome:"Peppe", password:"TOYS"}
+],
+
+"Pillallas":[
+{nome:"Ale", password:"MARTINAS"},
+{nome:"Cri", password:"TRIZZIAN"}
+],
+
+"Gang Figliano-Lagrotteria":[
+{nome:"Kate", password:"MAMMACHETORTECHEFAIKATE"},
+{nome:"Giusy e Rosario", password:"FORZAMILAN"},
+{nome:"Maria", password:"MISCORDAIIPANNI"}
+],
+
+"Famiglia Valak":[
+{nome:"Savi", password:"REGALO"},
+{nome:"Chiara", password:"TORIKATSU"},
+{nome:"Ciccio", password:"BAMBOLOTTO"},
+{nome:"Yoda sensei", password:"LAFORZA"},
+{nome:"Nico", password:"FINOCCHI"},
+{nome:"Daniele", password:"TAJIN"},
+{nome:"Tony", password:"MILAN"}
+],
+
+"Pranzo domenicale":[
+{nome:"Kevin", password:"NAPOLIMERDA"},
+{nome:"Alessia", password:"BARMAN"},
+{nome:"Jeasmine", password:"LOBBY"},
+{nome:"Anna", password:"CAGNOLINI"},
+{nome:"Alessandro", password:"STICCHIU"}
+],
+
+"Porcospino rabbioso":[
+{nome:"Vali", password:"PASSWORD"}
+]
+};
+
+const contenitore = document.getElementById("contenuto");
+const overlay = document.getElementById("overlay");
+const nomeSelezionato = document.getElementById("nomeSelezionato");
+const passwordInput = document.getElementById("passwordInput");
+const testoRingraziamento = document.getElementById("testoRingraziamento");
+
+let personaCorrente = null;
+
+for (let categoria in dati){
+    const h2 = document.createElement("h2");
+    h2.textContent = categoria;
+    contenitore.appendChild(h2);
+
+    dati[categoria].forEach(persona=>{
+        const divNome = document.createElement("div");
+        divNome.className="nome";
+        divNome.textContent=persona.nome;
+
+        divNome.onclick = ()=>{
+            personaCorrente = persona;
+            nomeSelezionato.textContent = persona.nome;
+            passwordInput.value="";
+            testoRingraziamento.style.display="none";
+            overlay.style.display="flex";
+        };
+
+        contenitore.appendChild(divNome);
+    });
+}
+
+function verificaPassword(){
+    if(passwordInput.value === personaCorrente.password){
+        testoRingraziamento.style.display="block";
+        testoRingraziamento.innerHTML = "GRAZIE " + personaCorrente.nome + ", scrivi qui il tuo ringraziamento personalizzato.";
+    } else {
+        alert("Password errata");
+    }
+}
+
+function chiudi(){
+    overlay.style.display="none";
+}
+
+</script>
+
+</body>
+</html>
